@@ -1,0 +1,24 @@
+% ========== BAGIAN ANALITIK ==========
+
+% 1. DEFINISI FUNGSI OBJEKTIF (Rumus matematika)
+objectiveFunc = @(x) 365 * (C_PV_M * sum(x(1) * P_pv * delta_t) + ...
+                             C_WT_M * sum(x(2) * P_wt * delta_t));
+
+% 2. CONSTRAINT FUNCTION (Rumus matematika)
+constraintFunc = @(x) all((x(1)*P_pv + x(2)*P_wt - P_load) >= 0);
+
+% 3. VERIFIKASI CONSTRAINT (Perhitungan langsung)
+Delta_P = N_PV_opt * P_pv + N_WT_opt * P_wt - P_load;
+
+% 4. PERHITUNGAN ENERGI (Perhitungan langsung)
+total_energy_pv = sum(N_PV_opt * P_pv * delta_t);
+total_energy_wt = sum(N_WT_opt * P_wt * delta_t);
+
+% 5. EVALUASI FITNESS (Perhitungan langsung)
+for i = 1:popSize
+    if constraintFunc(population(i, :))
+        fitness(i) = objectiveFunc(population(i, :));
+    else
+        fitness(i) = objectiveFunc(population(i, :)) + penalty;
+    end
+end

@@ -1,0 +1,47 @@
+% ========== BAGIAN GA ==========
+
+
+
+% 1. PARAMETER GA
+
+popSize = 40;           % Ukuran populasi
+
+maxGen = 100;           % Maksimum generasi
+
+pc = 0.8;               % Probabilitas crossover
+
+pm = 0.1;               % Probabilitas mutase
+
+eliteCount = 2;         % Jumlah elite
+
+
+
+% 2. INISIALISASI POPULASI (Random)
+
+population = zeros(popSize, nVars);
+
+for i = 1:popSize
+
+    population(i, :) = lb + (ub - lb) .* rand(1, nVars);
+
+end
+
+
+
+% 3. MAIN LOOP GA
+
+for gen = 1:maxGen
+
+    % Evaluasi fitness
+
+    % SELECTION (Tournament)
+
+    % ELITISM
+
+    % CROSSOVER (Single Point)
+
+    % MUTATION (Uniform)
+
+    % Update populasi baru
+
+end
